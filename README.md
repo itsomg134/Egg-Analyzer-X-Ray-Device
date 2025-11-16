@@ -69,6 +69,9 @@ egg_analyzer.exe
 
 ## 💻 Usage
 
+<img width="1371" height="494" alt="image" src="https://github.com/user-attachments/assets/53db2e82-29a3-472a-b7e5-0782d34a1667" />
+
+
 ### Main Menu Options
 
 1. **Scan New Egg** - Perform a complete X-ray analysis on an egg
