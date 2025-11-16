@@ -1,0 +1,204 @@
+#include <iostream>
+#include <string>
+#include <ctime>
+#include <cstdlib>
+#include <iomanip>
+#include <vector>
+
+using namespace std;
+
+// Structure to hold egg analysis data
+struct EggData {
+    string eggId;
+    double weight;
+    double proteinContent;
+    double yolkSize;
+    double albuminThickness;
+    string freshness;
+    string quality;
+    bool fertile;
+};
+
+class EggAnalyzerDevice {
+private:
+    int scanCount;
+    vector<EggData> scannedEggs;
+    
+    // Simulate X-ray density measurement
+    double measureDensity() {
+        return 1.03 + (rand() % 10) / 100.0;
+    }
+    
+    // Simulate protein analysis
+    double analyzeProtein(double weight) {
+        // Typical egg protein is 12-13% of total weight
+        return weight * (0.12 + (rand() % 15) / 1000.0);
+    }
+    
+    // Simulate yolk size measurement
+    double measureYolk(double weight) {
+        // Yolk is typically 30-33% of egg weight
+        return weight * (0.30 + (rand() % 30) / 1000.0);
+    }
+    
+    // Determine freshness based on air cell size
+    string determineFreshness() {
+        int airCell = rand() % 100;
+        if (airCell < 30) return "Very Fresh";
+        else if (airCell < 60) return "Fresh";
+        else if (airCell < 85) return "Moderate";
+        else return "Old";
+    }
+    
+    // Quality grading
+    string gradeQuality(double albuminThickness, string freshness) {
+        if (albuminThickness > 7.0 && freshness == "Very Fresh") return "Grade AA";
+        else if (albuminThickness > 5.0 && (freshness == "Very Fresh" || freshness == "Fresh")) return "Grade A";
+        else if (albuminThickness > 3.0) return "Grade B";
+        else return "Grade C";
+    }
+    
+public:
+    EggAnalyzerDevice() : scanCount(0) {
+        srand(time(0));
+    }
+    
+    // Main scanning function
+    void scanEgg() {
+        cout << "\n╔════════════════════════════════════════╗\n";
+        cout << "║    EGG X-RAY ANALYZER - SCANNING...   ║\n";
+        cout << "╚════════════════════════════════════════╝\n\n";
+        
+        // Simulate scanning process
+        cout << "► Positioning egg in chamber..." << endl;
+        cout << "► Activating X-ray emitter..." << endl;
+        cout << "► Capturing density map..." << endl;
+        cout << "► Analyzing protein distribution..." << endl;
+        cout << "► Measuring yolk composition..." << endl;
+        cout << "► Processing data...\n" << endl;
+        
+        // Generate egg data
+        EggData egg;
+        scanCount++;
+        egg.eggId = "EGG-" + to_string(1000 + scanCount);
+        egg.weight = 50.0 + (rand() % 20);
+        egg.proteinContent = analyzeProtein(egg.weight);
+        egg.yolkSize = measureYolk(egg.weight);
+        egg.albuminThickness = 3.0 + (rand() % 50) / 10.0;
+        egg.freshness = determineFreshness();
+        egg.quality = gradeQuality(egg.albuminThickness, egg.freshness);
+        egg.fertile = (rand() % 100) < 15; // 15% chance of being fertile
+        
+        scannedEggs.push_back(egg);
+        displayResults(egg);
+    }
+    
+    // Display scan results
+    void displayResults(const EggData& egg) {
+        cout << "╔════════════════════════════════════════╗\n";
+        cout << "║         ANALYSIS COMPLETE              ║\n";
+        cout << "╚════════════════════════════════════════╝\n\n";
+        
+        cout << "Egg ID: " << egg.eggId << "\n";
+        cout << "----------------------------------------\n";
+        cout << fixed << setprecision(2);
+        cout << "Weight:              " << egg.weight << " g\n";
+        cout << "Protein Content:     " << egg.proteinContent << " g (" 
+             << (egg.proteinContent/egg.weight*100) << "%)\n";
+        cout << "Yolk Size:           " << egg.yolkSize << " g\n";
+        cout << "Albumen Thickness:   " << egg.albuminThickness << " mm\n";
+        cout << "Freshness:           " << egg.freshness << "\n";
+        cout << "Quality Grade:       " << egg.quality << "\n";
+        cout << "Fertility Status:    " << (egg.fertile ? "Fertile" : "Infertile") << "\n";
+        
+        // Nutritional breakdown
+        cout << "\n--- NUTRITIONAL BREAKDOWN ---\n";
+        cout << "Estimated Calories:  " << (int)(egg.weight * 1.43) << " kcal\n";
+        cout << "Fat Content:         " << (egg.weight * 0.095) << " g\n";
+        cout << "Carbohydrates:       " << (egg.weight * 0.007) << " g\n";
+        
+        // X-ray visualization
+        displayXRayImage(egg);
+    }
+    
+    // Simulate X-ray image visualization
+    void displayXRayImage(const EggData& egg) {
+        cout << "\n--- X-RAY IMAGE VISUALIZATION ---\n\n";
+        cout << "        ░░░░░░░░░░░░░░░\n";
+        cout << "      ░░░░░░░░░░░░░░░░░░░\n";
+        cout << "    ░░░░░▒▒▒▒▒▒▒▒▒▒▒░░░░░░\n";
+        cout << "   ░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░\n";
+        cout << "  ░░░░▒▒▒▒▓▓▓▓▓▓▓▒▒▒▒▒░░░░\n";
+        cout << "  ░░░▒▒▒▒▓▓▓▓▓▓▓▓▓▒▒▒▒░░░\n";
+        cout << "  ░░░▒▒▒▒▓▓▓▓▓▓▓▓▓▒▒▒▒░░░  ← Yolk (";
+        cout << (egg.yolkSize/egg.weight*100) << "%)\n";
+        cout << "  ░░░▒▒▒▒▓▓▓▓▓▓▓▓▓▒▒▒▒░░░\n";
+        cout << "  ░░░░▒▒▒▒▓▓▓▓▓▓▓▒▒▒▒░░░░\n";
+        cout << "   ░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░   ← Albumen (Protein)\n";
+        cout << "    ░░░░░▒▒▒▒▒▒▒▒▒░░░░░░\n";
+        cout << "      ░░░░░░░░░░░░░░░░░\n";
+        cout << "        ░░░░░░░░░░░░░\n";
+        cout << "\n  ░ = Air Cell  ▒ = Albumen  ▓ = Yolk\n";
+    }
+    
+    // View scan history
+    void viewHistory() {
+        if (scannedEggs.empty()) {
+            cout << "\nNo eggs scanned yet.\n";
+            return;
+        }
+        
+        cout << "\n╔════════════════════════════════════════╗\n";
+        cout << "║         SCAN HISTORY                   ║\n";
+        cout << "╚════════════════════════════════════════╝\n\n";
+        
+        for (const auto& egg : scannedEggs) {
+            cout << egg.eggId << " | " << egg.weight << "g | "
+                 << egg.quality << " | " << egg.freshness << endl;
+        }
+    }
+};
+
+int main() {
+    EggAnalyzerDevice device;
+    int choice;
+    
+    cout << "\n╔════════════════════════════════════════╗\n";
+    cout << "║  EGG PROTEIN & YOLK ANALYZER DEVICE    ║\n";
+    cout << "║       X-Ray Technology System          ║\n";
+    cout << "╚════════════════════════════════════════╝\n";
+    
+    do {
+        cout << "\n\n=== MAIN MENU ===\n";
+        cout << "1. Scan New Egg\n";
+        cout << "2. View Scan History\n";
+        cout << "3. Device Information\n";
+        cout << "4. Exit\n";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+        
+        switch(choice) {
+            case 1:
+                device.scanEgg();
+                break;
+            case 2:
+                device.viewHistory();
+                break;
+            case 3:
+                cout << "\n=== DEVICE INFORMATION ===\n";
+                cout << "Model: EggAnalyzer-X2000\n";
+                cout << "Technology: X-ray Densitometry\n";
+                cout << "Capabilities: Protein analysis, yolk measurement,\n";
+                cout << "             freshness detection, quality grading\n";
+                cout << "Scan Time: 3-5 seconds per egg\n";
+                break;
+            case 4:
+                cout << "\nShutting down device...\n";
+                break;
+            default:
+                cout << "\nInvalid choice. Please try again.\n";
+        }
+    } while(choice != 4);
+    
+    return 0;
+}
